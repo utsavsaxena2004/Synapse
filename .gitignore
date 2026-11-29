@@ -1,0 +1,38 @@
+# Environment & Secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+apps/web/.next/
+apps/web/out/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Caches, Downloaded PDFs & Model Artifacts
+.cache/
+*.pdf
+*.safetensors
+*.onnx
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

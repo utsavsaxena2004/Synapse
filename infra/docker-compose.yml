@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: synapse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: synapse_dev_password
+      POSTGRES_DB: synapse
+    ports:
+      - "5432:5432"
+    volumes:
+      - synapse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synapse -d synapse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: synapse-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - synapse_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Optional profile: start later with `docker compose -f infra/docker-compose.yml --profile graph up -d`
+  neo4j:
+    image: neo4j:5-community
+    container_name: synapse-neo4j
+    profiles: ["graph"]
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/synapse_dev_password
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - synapse_neo4jdata:/data
+
+volumes:
+  synapse_pgdata:
+  synapse_redisdata:
+  synapse_neo4jdata:
